@@ -194,6 +194,35 @@ nav.on{background:rgba(245,235,221,.92);backdrop-filter:blur(10px);box-shadow:0 
 @media(max-width:1000px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dash{grid-template-columns:minmax(0,1fr)}.kp.wide{grid-column:span 1;grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.grow{margin-top:26px;border-radius:28px;background:var(--choc);color:var(--cream);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;position:relative;overflow:hidden}
+.grow::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,141,90,.35),transparent 65%);left:50%;top:50%;transform:translate(-50%,-50%);animation:gpulse 5s ease-in-out infinite}
+@keyframes gpulse{50%{transform:translate(-50%,-50%) scale(1.18);opacity:.6}}
+.gph{position:relative;margin:0;border-radius:30px;padding:9px;background:#120b08;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);aspect-ratio:9/14;max-width:290px;justify-self:center;width:100%;transition:transform .8s var(--ease)}
+.gph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:22px}
+.gph figcaption{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:999px;font:700 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--sand);color:var(--choc)}
+.gph.now figcaption{background:var(--caramel);color:#fff}
+.gph.then{transform:rotate(-4deg)}.gph.now{transform:rotate(4deg)}
+.grow:hover .gph.then{transform:rotate(-1deg) translateY(-6px)}.grow:hover .gph.now{transform:rotate(1deg) translateY(-6px)}
+.gmid{position:relative;text-align:center}
+.gmid small{font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.gmid h3{margin-top:10px;font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--cream)}
+.gmid h3 em{color:var(--caramel)}
+.gnum{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.gnum div{padding:14px 16px;border-radius:18px;background:rgba(245,235,221,.08);min-width:108px}
+.gnum b{display:block;font:400 clamp(1.7rem,3vw,2.3rem) var(--disp);color:var(--cream)}
+.gnum div>span{font-size:.8rem;color:var(--sand)}
+.gnum .ar{width:44px;height:44px;border-radius:50%;background:var(--caramel);display:grid;place-items:center;min-width:0;padding:0;animation:gar 1.6s ease-in-out infinite}
+.gnum .ar svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4}
+@keyframes gar{50%{transform:translateX(6px)}}
+.gbar{margin:22px auto 0;max-width:320px;height:10px;border-radius:999px;background:rgba(245,235,221,.12);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--sand),var(--caramel));transition:width 2.2s var(--ease) .3s}
+.grow.in .gbar i{width:100%}
+.gmid p{margin-top:16px;color:var(--sand);font-size:.98rem;max-width:34ch;margin-inline:auto}
+@media(max-width:860px){.grow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gmid{grid-column:1/-1;order:-1}.gph{max-width:240px}}
+@media(max-width:480px){.gph{border-radius:22px;padding:6px}.gph img{border-radius:17px}.gph figcaption{font-size:.64rem;padding:5px 10px}.gnum div{min-width:92px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.grow::before,.gnum .ar{animation:none}}
+</style>
 <section class="res" id="results">
   <div class="wrap">
     <div class="hd"><div><span class="kick up"><i></i>Live results</span><h2 class="up">Numbers that <em>speak.</em></h2></div><p class="up">A snapshot of the channels I manage: real dashboards, real growth, real people tuning in.</p></div>
@@ -211,6 +240,17 @@ nav.on{background:rgba(245,235,221,.92);backdrop-filter:blur(10px);box-shadow:0 
         <div><small>Views by content type</small><b>Posts lead</b><p>16K posts · 15K reels · 2.1K stories</p></div>
         <div><div class="bars" aria-hidden="true"><i style="--h:100%"></i><i style="--h:94%"></i><i style="--h:22%"></i></div><div class="lab"><span>Posts</span><span>Reels</span><span>Stories</span></div></div>
       </div>
+    </div>
+    <div class="grow up">
+      <figure class="gph then"><img src="v/ytthen.webp" alt="YouTube analytics in July 2025 when the channel hit its first 2,000 subscribers" loading="lazy"><figcaption>July 2025</figcaption></figure>
+      <div class="gmid">
+        <small>YouTube growth</small>
+        <h3>From 2,000 to <em>5.78K</em> subscribers.</h3>
+        <div class="gnum"><div><b>2,000</b><span>July 2025</span></div><div class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div><b><span data-count="5.78" data-dec="2">0</span>K</b><span>today</span></div></div>
+        <div class="gbar"><i></i></div>
+        <p>The client celebrated the channel’s first 2,000 subscribers in July 2025. Today it has 5.78K subscribers and 441 videos.</p>
+      </div>
+      <figure class="gph now"><img src="v/ytnow.webp" alt="The Florida Assisted Living Consulting YouTube channel today with 5.78K subscribers and 441 videos" loading="lazy"><figcaption>Today</figcaption></figure>
     </div>
     <div class="client up"><span>Social Media &amp; Podcast Manager at</span><b>Florida Assisted Living Consulting</b></div>
   </div>
